@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="Internal admin tools."/>
+<meta property="og:title" content="Naftoon — Admin"/>
+<meta property="og:description" content="Internal admin tools."/>
+<meta property="og:type" content="website"/>
+<title>Naftoon — Admin</title>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  body{background:#f5f6fa;font-family:var(--font-en)}
+  .admin{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  .sidebar{background:#1f2c36;color:#fff;padding:24px 0}
+  .sidebar .brand{display:flex;align-items:center;gap:10px;padding:0 24px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .sidebar .brand img{width:36px;height:36px}
+  .sidebar .brand b{font-size:14px;letter-spacing:.18em}
+  .sidebar nav{padding:16px 0}
+  .sidebar nav a{display:flex;align-items:center;gap:12px;padding:12px 24px;color:#cdd3da;font-size:13px;letter-spacing:.05em}
+  .sidebar nav a.is-active{background:rgba(171,5,45,.12);color:#fff;border-left:2px solid var(--red)}
+  .sidebar nav a:hover{color:#fff}
+  .panel{padding:32px 40px}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+  .panel-head h1{font-size:24px;font-weight:300;letter-spacing:.05em;margin:0}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:32px}
+  .stat{background:#fff;padding:22px;border-radius:6px;border:1px solid var(--line)}
+  .stat .l{font-size:11px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+  .stat .v{font-size:28px;font-weight:300;color:#000;margin-top:8px}
+  .stat .d{margin-top:6px;font-size:12px;color:#1f8a5b}
+  .stat .d.down{color:var(--red)}
+  .panels{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+  .pane{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+  .pane h3{margin:0 0 16px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+  .chart{height:220px;display:flex;align-items:flex-end;gap:8px;padding:0 4px}
+  .bar{flex:1;background:linear-gradient(var(--red),#5e0319);border-radius:4px 4px 0 0;min-height:30px}
+  .bar.muted{background:linear-gradient(#bdc4ce,#7d848e)}
+  .pane ul{list-style:none;padding:0;margin:0}
+  .pane ul li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .pane ul li:last-child{border:0}
+</style><link rel="stylesheet" href="../responsive.css"/>
+</head><body>
+<div class="admin" data-screen-label="Admin Panel">
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/naftoon-logo.png" alt=""/ loading="lazy"/><b>Naftoon Admin</b></div>
+    <nav>
+      <a class="is-active">▦ Dashboard</a>
+      <a>≡ Sales orders</a>
+      <a>↘ Purchase orders</a>
+      <a>◐ Pricing</a>
+      <a>👥 Suppliers</a>
+      <a>◯ Plans</a>
+      <a>📰 Articles</a>
+      <a>🎬 Media</a>
+      <a>⚙ Settings</a>
+    </nav>
+  </aside>
+  <main class="panel">
+    <div class="panel-head"><h1>Dashboard</h1>
+      <div style="display:flex;gap:12px;align-items:center"><input style="padding:10px 14px;border:1px solid var(--line);border-radius:6px;font-size:13px" placeholder="Search…"/>
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">A</div></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="l">Total revenue</div><div class="v">$1.42B</div><div class="d">▲ 4.2% vs last month</div></div>
+      <div class="stat"><div class="l">Active orders</div><div class="v">1,284</div><div class="d">▲ 11 new today</div></div>
+      <div class="stat"><div class="l">Avg margin</div><div class="v">22.4%</div><div class="d down">▼ 0.6%</div></div>
+      <div class="stat"><div class="l">Open RFx</div><div class="v">38</div><div class="d">▲ 4 new</div></div>
+    </div>
+    <div class="panels">
+      <div class="pane"><h3>Revenue by quarter</h3><div class="chart">
+        <div class="bar muted" style="height:40%"></div><div class="bar muted" style="height:55%"></div>
+        <div class="bar muted" style="height:65%"></div><div class="bar muted" style="height:60%"></div>
+        <div class="bar" style="height:78%"></div><div class="bar" style="height:84%"></div>
+        <div class="bar" style="height:72%"></div><div class="bar" style="height:90%"></div>
+      </div></div>
+      <div class="pane"><h3>Latest orders</h3><ul>
+        <li><span>SO-50214</span><span style="color:#1f8a5b">Confirmed</span></li>
+        <li><span>SO-50208</span><span style="color:var(--amber)">Pending</span></li>
+        <li><span>SO-50203</span><span style="color:#1f8a5b">Confirmed</span></li>
+        <li><span>SO-50197</span><span style="color:#1f8a5b">Shipped</span></li>
+        <li><span>SO-50189</span><span style="color:var(--red)">On hold</span></li>
+      </ul></div>
+    </div>
+  </main>
+</div>
+</body></html>

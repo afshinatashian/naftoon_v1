@@ -1,0 +1,31 @@
+{
+  "name": "naftoon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Naftoon — Corporate website for oil & petrochemical industry",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @naftoon/web",
+    "dev:api": "npm run dev -w @naftoon/api",
+    "dev:admin": "npm run dev -w @naftoon/admin",
+    "build:web": "npm run build -w @naftoon/web",
+    "build:api": "npm run build -w @naftoon/api",
+    "build:admin": "npm run build -w @naftoon/admin",
+    "db:generate": "npm run generate -w @naftoon/api",
+    "db:migrate": "npm run migrate -w @naftoon/api",
+    "db:seed": "npm run seed -w @naftoon/api",
+    "db:studio": "npm run studio -w @naftoon/api",
+    "test:api": "npm run test -w @naftoon/api",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:prod": "docker compose -f docker-compose.prod.yml up -d --build",
+    "docker:prod:down": "docker compose -f docker-compose.prod.yml down"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

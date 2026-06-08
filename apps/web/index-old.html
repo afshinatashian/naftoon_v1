@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Naftoon — Reliable implementation of your oil and gas strategy</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* HOME-specific styles */
+  .home-hero{
+    position:relative;height:944px;background:#000;color:#fff;overflow:hidden;
+  }
+  .home-hero .photo{
+    position:absolute;right:-80px;top:0;bottom:0;width:980px;
+    background:url('assets/hero-workers.png') center / cover no-repeat;
+  }
+  .home-hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,#000 0%, #000 30%, rgba(0,0,0,.6) 55%, transparent 80%);
+  }
+  .home-hero .red-stripe-l{
+    position:absolute;left:0;top:0;width:32px;height:240px;background:var(--red);
+    clip-path:polygon(0 0,100% 0,100% 100%,0 80%);
+  }
+  .home-hero .red-stripe-r{
+    position:absolute;right:0;top:200px;width:140px;height:480px;background:var(--red);
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 80px),60% 100%,0 calc(100% - 60px));
+    opacity:.92;
+  }
+  .home-hero .copy{position:absolute;left:140px;top:520px;width:380px;color:#fff}
+  .home-hero h1{font-size:50px;font-weight:300;line-height:1.1;letter-spacing:.04em;margin:0 0 24px}
+  .home-hero h1 b{font-weight:700;color:#fff}
+  .home-hero .pager{position:absolute;left:140px;top:740px;display:flex;align-items:center;gap:14px}
+  .home-hero .pager .num{
+    width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.1em;
+  }
+  .home-hero .pager .label{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.8;border-bottom:1px solid var(--red);padding-bottom:6px}
+  .home-hero .video-icon{
+    position:absolute;left:140px;top:380px;width:64px;height:64px;border-radius:50%;
+    background:#fff;display:flex;align-items:center;justify-content:center;color:var(--red);
+    box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:4;
+  }
+  .home-hero .video-icon::after{content:"";border-left:18px solid var(--red);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:6px}
+  .home-hero .arc{
+    position:absolute;left:-160px;bottom:-200px;width:1820px;height:340px;
+    background:#fff;border-radius:50%/100%;
+  }
+  .home-hero .scroll-arrow{
+    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:40px;height:40px;
+    border-radius:50%;border:1px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;background:#fff;z-index:5;
+  }
+
+  /* DISCOVER section */
+  .discover{position:relative;padding:80px 0 120px}
+  .discover .ring-bg{position:absolute;left:-260px;top:60px;width:487px;height:487px;border-radius:50%;border:1px solid var(--line);}
+  .discover .ring-bg::before{content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid var(--line)}
+  .discover .ring-bg::after{content:"";position:absolute;inset:120px;border-radius:50%;border:1px solid var(--line)}
+  .discover .left{position:relative;width:300px}
+  .discover h2{font-family:var(--font-en);font-weight:700;font-size:30px;line-height:1.07;letter-spacing:.1em;color:#000;margin:0 0 24px}
+  .discover .lead{font-weight:300;font-size:13px;line-height:22px;letter-spacing:.075em;color:var(--muted-2);max-width:291px}
+  .discover .dot-pat{margin-top:60px;width:120px;height:200px;background:url('assets/dot-pattern.png') center / contain no-repeat;mix-blend-mode:multiply;opacity:.4}
+  .discover .grid{
+    position:absolute;left:436px;top:90px;display:grid;grid-template-columns:repeat(3,366px);gap:30px 30px;
+  }
+  .service-card{
+    position:relative;width:366px;height:475px;background:var(--red);color:#fff;overflow:hidden;
+  }
+  .service-card .img{position:absolute;inset:0;background-size:cover;background-position:center;mix-blend-mode:multiply;opacity:.55}
+  .service-card .num{
+    position:absolute;left:24px;top:20px;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+  }
+  .service-card .info{position:absolute;left:24px;right:24px;bottom:30px}
+  .service-card .info .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+  .service-card .info p{font-size:12px;font-weight:300;line-height:18px;letter-spacing:.075em;margin:0;color:rgba(255,255,255,.85)}
+  .service-card.alt{background:#000}
+  .service-card .arr{position:absolute;right:24px;bottom:30px;color:#fff}
+
+  /* counter strip */
+  .counter{position:relative;padding:80px 0 100px;background:#fff;overflow:hidden}
+  .counter .row{display:grid;grid-template-columns:200px 1fr 200px;gap:48px;align-items:center;max-width:var(--content-w);margin:0 auto}
+  .counter .center{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .counter .label{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .counter .num{font-family:'Bahnschrift',var(--font-en);font-weight:700;font-size:88px;letter-spacing:.05em;color:#000;display:inline-block;border:2px solid #000;padding:8px 32px;background:#fff;position:relative;line-height:1}
+  .counter .meta{margin:28px 0 0;max-width:560px}
+  .counter .meta h3{font-size:14px;font-weight:700;letter-spacing:.2em;margin:0 0 10px}
+  .counter .meta p{font-size:12px;color:var(--muted);line-height:20px;margin:0;letter-spacing:.05em}
+  .counter .video{
+    position:relative;width:200px;height:130px;background:url('assets/hero-refinery.png') center/cover no-repeat;
+    border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .counter .video::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  .counter .video::after{content:"▶";position:relative;color:#fff;font-size:22px}
+  .counter .ring{width:170px;height:170px;border-radius:50%;border:6px solid var(--red);display:flex;align-items:center;justify-content:center;margin-left:auto}
+  .counter .ring .pip{width:80px;height:80px;border-radius:50%;background:var(--red)}
+
+  /* believe section */
+  .believe{position:relative;padding:120px 0;background:var(--dark)}
+  .believe .content{display:grid;grid-template-columns:230px repeat(3,1fr);gap:30px}
+  .believe h2{font-family:var(--font-en);font-size:24px;font-weight:400;color:#fff;letter-spacing:.05em;margin:0 0 12px}
+  .believe p.lead{font-size:13px;font-weight:300;line-height:22px;letter-spacing:.075em;color:var(--muted-2);margin:0}
+  .believe .row2{display:grid;grid-template-columns:230px repeat(3,1fr);gap:30px;margin-top:30px}
+  .believe-card{
+    position:relative;height:280px;background:url('assets/believe-1.png') center/cover no-repeat;color:#fff;overflow:hidden;
+  }
+  .believe-card::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%, rgba(0,0,0,.7))}
+  .believe-card .tag{position:absolute;left:0;bottom:30px;background:var(--red);color:#fff;padding:8px 14px;font-size:11px;letter-spacing:.2em;font-weight:700;text-transform:uppercase}
+  .believe-card .desc{position:absolute;left:18px;right:18px;bottom:70px;font-size:12px;font-weight:300;line-height:18px;color:rgba(255,255,255,.9)}
+
+  .believe .arc{
+    position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);
+    width:340px;height:64px;background:#000;border-radius:50% 50% 0 0/100% 100% 0 0;
+    display:flex;align-items:flex-start;justify-content:center;padding-top:8px;color:var(--text);
+  }
+  .believe .arc svg{width:14px;height:14px;color:#fff}
+
+  /* magazine block */
+  .magazine{position:relative;padding:140px 0 100px;overflow:hidden}
+  .magazine::before{
+    content:"MAGAZINE";position:absolute;left:50%;top:30px;transform:translateX(-50%);
+    font-family:'Bahnschrift',var(--font-en);font-weight:300;font-size:202px;letter-spacing:.15em;
+    color:transparent;-webkit-text-stroke:1px var(--gray);white-space:nowrap;pointer-events:none;
+  }
+  .magazine h2{font-family:var(--font-en);font-size:22px;font-weight:300;line-height:26px;color:#000;margin:0 0 6px;letter-spacing:.075em}
+  .magazine .links{position:absolute;right:0;top:170px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.075em;color:var(--text)}
+  .mag-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:60px}
+  .mag-grid .left,.mag-grid .right{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .mag-card{position:relative;height:330px;background:#000;color:#fff;overflow:hidden}
+  .mag-card .bg{position:absolute;inset:0;background:url('assets/blog-news.png') center/cover no-repeat;opacity:.55}
+  .mag-card .date{position:absolute;left:18px;top:18px;background:#fff;color:#000;padding:6px 10px;font-size:11px;letter-spacing:.1em;font-weight:700}
+  .mag-card .date b{display:block;font-size:18px}
+  .mag-card .meta{position:absolute;left:18px;right:18px;bottom:18px}
+  .mag-card .meta h3{font-size:14px;font-weight:600;line-height:18px;margin:0 0 8px;letter-spacing:.05em}
+  .mag-card .meta p{font-size:11px;color:rgba(255,255,255,.8);margin:0;letter-spacing:.05em}
+  .mag-card.lg{grid-column:1/3;height:330px}
+  .mag-card.dark{background:#0e1216}
+  .mag-card.dark .bg{display:none}
+
+  /* news + sustain rows */
+  .row-block{padding:80px 0;position:relative}
+  .row-block .head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:50px}
+  .row-block .head .text{max-width:430px}
+  .row-block h2{font-size:22px;font-weight:300;letter-spacing:.075em;line-height:1.2;color:#000;margin:8px 0 0}
+  .row-block .desc{font-size:13px;color:var(--muted-2);font-weight:300;line-height:18px;letter-spacing:.075em;margin-top:14px;max-width:432px}
+  .row-block .cards{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .news-card{
+    position:relative;height:348px;background:url('assets/believe-1.png') center/cover no-repeat;overflow:hidden;color:#fff;
+  }
+  .news-card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%, rgba(0,0,0,.75))}
+  .news-card .info{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
+  .news-card .info h3{font-size:16px;font-weight:600;letter-spacing:.05em;margin:0 0 6px}
+  .news-card .info p{font-size:12px;color:rgba(255,255,255,.85);margin:0;line-height:18px}
+  .news-card .info button{margin-top:14px;background:#fff;color:#000;padding:8px 16px;font-size:11px;letter-spacing:.15em;font-weight:700}
+
+  /* reports + stats */
+  .info-block{display:grid;grid-template-columns:600px 1fr;gap:60px;padding:80px 0}
+  .reports{display:flex;flex-direction:column;gap:18px}
+  .reports h2{font-size:22px;font-weight:300;letter-spacing:.075em;line-height:25px;color:#000;margin:0;max-width:240px}
+  .report-row{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#fff;border:1px solid var(--line);height:100px}
+  .report-row .l h4{font-size:15px;font-weight:600;margin:0 0 6px}
+  .report-row .l small{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .report-row .dl{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--red)}
+
+  .stats{position:relative;padding:40px 0 0}
+  .stats .at{font-size:13px;letter-spacing:.15em;color:var(--text)}
+  .stats h3{font-size:50px;font-weight:300;color:var(--red);margin:6px 0 0;line-height:1}
+  .stats .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+  .stats .row3 small{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:6px}
+  .stats .photo{position:relative;width:280px;height:340px;margin:30px auto 0;background:url('assets/info-worker.png') center/cover no-repeat;border-radius:200px 200px 6px 6px}
+  .stats .photo::before{content:"";position:absolute;left:-30px;top:30px;right:-30px;bottom:0;border-radius:200px 200px 0 0;border:8px solid var(--red);z-index:-1}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="page" data-screen-label="Home" style="height:auto">
+
+    <!-- HERO -->
+    <section class="home-hero" data-screen-label="01 Hero">
+      <div class="photo"></div>
+      <div class="red-stripe-l"></div>
+      <div class="red-stripe-r"></div>
+
+      <div data-naftoon-header></div>
+
+      <div class="copy">
+        <h1>Reliable implementation of your<br/><b>oil and gas strategy</b></h1>
+      </div>
+      <div class="pager">
+        <div class="num">01</div>
+        <div class="label">Our Projects</div>
+      </div>
+      <div class="video-icon"></div>
+      <div class="arc"></div>
+      <div class="scroll-arrow">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </section>
+
+    <!-- DISCOVER NAFTOON -->
+    <section class="discover content" data-screen-label="02 Discover">
+      <div class="ring-bg"></div>
+      <div class="row" style="gap:0">
+        <div class="left">
+          <div class="title-motif">
+            <div class="ring"></div>
+            <div class="vline"></div>
+          </div>
+          <div style="padding-left:60px">
+            <h2>DISCOVER<br/>Naftoon</h2>
+            <p class="lead">We are a leading producer of the energy and chemicals that drive global commerce and enhance the lives of people around the globe. We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p>
+            <div class="dot-pat"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="service-card" href="pages/services.html">
+          <div class="img" style="background-image:url('assets/believe-1.png')"></div>
+          <span class="num">1</span>
+          <div class="info"><div class="kicker">Sustainability</div><p>We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p></div>
+        </a>
+        <a class="service-card" href="pages/services.html">
+          <div class="img" style="background-image:url('assets/hero-refinery.png')"></div>
+          <span class="num">2</span>
+          <div class="info"><div class="kicker">Sustainability</div><p>We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p></div>
+        </a>
+        <a class="service-card alt" href="pages/services.html">
+          <div class="img" style="background-image:url('assets/hero-bg.png');opacity:.4"></div>
+          <span class="num">3</span>
+          <div class="info"><div class="kicker">Sustainability</div><p>We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p></div>
+        </a>
+        <a class="service-card alt" style="grid-column:1" href="pages/services.html">
+          <div class="img" style="background-image:url('assets/believe-1.png');opacity:.45"></div>
+          <span class="num">4</span>
+          <div class="info"><div class="kicker">Sustainability</div><p>We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p></div>
+        </a>
+        <a class="service-card" style="grid-column:2" href="pages/services.html">
+          <div class="img" style="background-image:url('assets/hero-refinery.png');opacity:.5"></div>
+          <span class="num">5</span>
+          <div class="info"><div class="kicker">Sustainability</div><p>We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p></div>
+        </a>
+        <a class="service-card" style="grid-column:3" href="pages/services.html">
+          <div class="img" style="background-image:url('assets/info-worker.png');opacity:.45"></div>
+          <span class="num">6</span>
+          <div class="info"><div class="kicker">Sustainability</div><p>We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- COUNTER -->
+    <section class="counter">
+      <div class="row">
+        <div class="video"></div>
+        <div class="center">
+          <div class="label">Drilling Volume, m</div>
+          <div class="num">5,000,000+</div>
+          <div class="meta">
+            <h3>NAFTOON</h3>
+            <p>The Company's core business activities are drilling of oil and gas wells and full range of rig-up services. The Company mainly operates in Yamal-Nenets and Khanty-Mansiysk Autonomous Okrugs, Krasnoyarsk Krai, Tyumen and Tomsk Oblasts.</p>
+          </div>
+        </div>
+        <div class="ring"><div class="pip"></div></div>
+      </div>
+    </section>
+
+    <!-- BELIEVE -->
+    <section class="believe" data-screen-label="03 What we believe">
+      <div class="content">
+        <div class="title-motif" style="margin-bottom:20px">
+          <div class="ring"></div>
+          <div class="vline" style="height:120px"></div>
+          <div style="padding-left:60px;color:#fff">
+            <h2>What we believe</h2>
+            <p class="lead">We are a leading producer of the energy and chemicals that drive global commerce and enhance the lives of people around the globe. We are a leading producer of the energy and chemicals that drive global commerce and enhance.</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:230px repeat(3,1fr);gap:30px;margin-top:60px">
+          <div></div>
+          <div class="believe-card">
+            <div class="desc">We are a leading producer of the energy and chemicals that drive global commerce and enhance.</div>
+            <div class="tag">Sustainability</div>
+          </div>
+          <div class="believe-card" style="background-image:url('assets/hero-refinery.png')">
+            <div class="desc">We are a leading producer of the energy and chemicals that drive global commerce and enhance.</div>
+            <div class="tag">Sustainability</div>
+          </div>
+          <div class="believe-card" style="background-image:url('assets/info-worker.png')">
+            <div class="desc">We are a leading producer of the energy and chemicals that drive global commerce and enhance.</div>
+            <div class="tag">Sustainability</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:30px">
+          <div class="believe-card" style="background-image:url('assets/hero-bg.png');height:260px">
+            <div class="desc">We are a leading producer of the energy and chemicals that drive global commerce and enhance.</div>
+            <div class="tag">Sustainability</div>
+          </div>
+          <div class="believe-card" style="background-image:url('assets/believe-1.png');height:260px">
+            <div class="desc">We are a leading producer of the energy and chemicals that drive global commerce and enhance.</div>
+            <div class="tag">Sustainability</div>
+          </div>
+          <div class="believe-card" style="background-image:url('assets/hero-refinery.png');height:260px">
+            <div class="desc">We are a leading producer of the energy and chemicals that drive global commerce and enhance.</div>
+            <div class="tag">Sustainability</div>
+          </div>
+          <div class="believe-card" style="background-image:url('assets/info-worker.png');height:260px">
+            <div class="desc">We are a leading producer of the energy and chemicals that drive global commerce and enhance.</div>
+            <div class="tag">Sustainability</div>
+          </div>
+        </div>
+      </div>
+      <div class="arc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2d365d" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </section>
+
+    <!-- MAGAZINE / BLOG -->
+    <section class="magazine">
+      <div class="content">
+        <div class="title-motif">
+          <div class="ring"></div>
+          <div class="vline" style="height:140px"></div>
+          <div style="padding-left:60px">
+            <div class="eyebrow"><div class="sq"></div>Magazine</div>
+            <h2>Explore the latest from<br/>Elements magazine</h2>
+            <a class="links" href="pages/news.html">Visit the magazine
+              <svg width="36" height="13" viewBox="0 0 36 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h33"/><path d="M28 1.5l5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="mag-grid">
+          <div class="mag-card lg">
+            <div class="bg" style="background-image:url('assets/blog-news.png')"></div>
+            <div class="date"><b>02</b>September 2024</div>
+            <div class="meta">
+              <h3>Flying high: how drones are optimizing Aramco's operations</h3>
+              <p>Reporting / Innovation</p>
+            </div>
+          </div>
+          <div class="mag-card dark">
+            <div class="date" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)"><b>02</b>September 2024</div>
+            <div class="meta">
+              <h3>Flying high: how drones are optimizing Aramco's operations</h3>
+            </div>
+          </div>
+          <div class="mag-card">
+            <div class="bg"></div>
+            <div class="date"><b>02</b>September 2024</div>
+            <div class="meta">
+              <h3>Flying high: how drones are optimizing Aramco's operations</h3>
+            </div>
+          </div>
+          <div class="mag-card">
+            <div class="bg" style="background-image:url('assets/hero-refinery.png')"></div>
+            <div class="date"><b>02</b>September 2024</div>
+            <div class="meta">
+              <h3>Flying high: how drones are optimizing Aramco's operations</h3>
+            </div>
+          </div>
+          <div class="mag-card">
+            <div class="bg" style="background-image:url('assets/info-worker.png')"></div>
+            <div class="date"><b>02</b>September 2024</div>
+            <div class="meta">
+              <h3>Flying high: how drones are optimizing Aramco's operations</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUSTAIN -->
+    <section class="row-block" style="background:var(--soft-2)">
+      <div class="content">
+        <div class="head">
+          <div>
+            <div class="eyebrow"><div class="sq"></div>Sustainability</div>
+            <h2>Environmental<br/>protection</h2>
+            <p class="desc">As our business operations expand, so do the initiatives we undertake to ensure we leave an enduring legacy of protecting the planet we all inhabit.</p>
+          </div>
+          <a class="btn-more" href="pages/sustainability.html">
+            Aramco &amp; Sustainability
+            <span class="arr">
+              <svg viewBox="0 0 36 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h33"/><path d="M28 1.5l5 5-5 5"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="cards">
+          <div class="news-card" style="background-image:url('assets/hero-refinery.png')">
+            <div class="info">
+              <h3>Climate and energy</h3>
+              <p>Flying high: how drones are optimizing Aramco's operations</p>
+              <button>Read More</button>
+            </div>
+          </div>
+          <div class="news-card" style="background-image:url('assets/info-worker.png')">
+            <div class="info">
+              <h3>Climate and energy</h3>
+              <p>Flying high: how drones are optimizing Aramco's operations</p>
+              <button>Read More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="row-block">
+      <div class="content">
+        <div class="head">
+          <div>
+            <div class="eyebrow"><div class="sq"></div>News</div>
+            <h2>News from the<br/>world of Aramco</h2>
+            <p class="desc">As our business operations expand, so do the initiatives we undertake to ensure we leave an enduring legacy of protecting the planet we all inhabit.</p>
+          </div>
+          <a class="btn-more" href="pages/news.html">
+            Read all news
+            <span class="arr">
+              <svg viewBox="0 0 36 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h33"/><path d="M28 1.5l5 5-5 5"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="cards">
+          <div class="news-card" style="background-image:url('assets/believe-1.png')">
+            <div class="info">
+              <h3>Climate and energy</h3>
+              <p>Flying high: how drones are optimizing Aramco's operations</p>
+              <button>Read More</button>
+            </div>
+          </div>
+          <div class="news-card" style="background-image:url('assets/hero-bg.png')">
+            <div class="info">
+              <h3>Climate and energy</h3>
+              <p>Flying high: how drones are optimizing Aramco's operations</p>
+              <button>Read More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS + STATS -->
+    <section class="content info-block">
+      <div class="reports">
+        <div class="eyebrow"><div class="sq"></div>Sustainability</div>
+        <h2>Financial statements<br/>and key reports</h2>
+        <a class="btn-more" href="pages/news.html" style="align-self:flex-end;margin-bottom:8px">
+          See all reports
+          <span class="arr">
+            <svg viewBox="0 0 36 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6.5h33"/><path d="M28 1.5l5 5-5 5"/></svg>
+          </span>
+        </a>
+        <div class="report-row">
+          <div class="l"><h4>Q2 2024 interim report</h4><small>March 11 2026 · 11.0 MB</small></div>
+          <a class="dl" href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg></a>
+        </div>
+        <div class="report-row">
+          <div class="l"><h4>Q1 2024 interim report</h4><small>March 11 2026 · 10.4 MB</small></div>
+          <a class="dl" href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg></a>
+        </div>
+        <div class="report-row">
+          <div class="l"><h4>Q4 2023 interim report</h4><small>March 11 2026 · 12.1 MB</small></div>
+          <a class="dl" href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg></a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="at">At a glance</div>
+        <h3>91</h3>
+        <small style="font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:8px">Years of experience</small>
+        <h3 style="margin-top:24px">251.2</h3>
+        <small style="font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:8px">Total hydrocarbon reserves</small>
+        <h3 style="margin-top:24px">73,000+</h3>
+        <small style="font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:8px">Total workforce</small>
+        <div class="photo"></div>
+      </div>
+    </section>
+
+    <div data-naftoon-footer></div>
+  </div>
+</div>
+
+<script src="chrome.js"></script>
+<script>NaftoonChrome.mount({active:"home", onDark:true});</script>
+</body>
+</html>

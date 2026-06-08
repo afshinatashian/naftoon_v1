@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="canonical" href="https://naftoon.com/services"/>
+<meta name="description" content="Explore Naftoon services: logistics, industrial equipment, transportation, agriculture, basic commodities and raw materials."/>
+<meta property="og:title" content="Naftoon — Our Services"/>
+<meta property="og:description" content="Explore Naftoon services: logistics, industrial equipment, transportation, agriculture, basic commodities and raw materials."/>
+<meta property="og:type" content="website"/>
+<title>Naftoon — Our Services</title>
+<link rel="stylesheet" href="../styles.css"/><link rel="stylesheet" href="../styles-inner.css"/>
+<style>
+  /* Categories section */
+  .cats{position:relative;width:1440px;background:#fff;padding:90px 0}
+  .cats .inner{width:1280px;margin:0 auto}
+  .cats .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;gap:30px}
+  .cats .top .left{max-width:600px}
+  .cats .top h2{font-family:var(--font-en);font-size:36px;font-weight:300;letter-spacing:.04em;color:#000;margin:14px 0 0}
+  .cats .top p{margin-top:14px;font-size:13px;line-height:22px;color:var(--muted-2);max-width:520px;font-weight:300;letter-spacing:.05em}
+
+  .cats .grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .cat-card{
+    position:relative;background:#fff;border:1px solid var(--line);padding:28px 26px;
+    display:flex;flex-direction:column;gap:14px;min-height:260px;transition:.2s;
+    overflow:hidden;
+  }
+  .cat-card::before{
+    content:"";position:absolute;left:0;top:0;width:4px;height:48px;background:var(--red);
+    transition:.25s ease;
+  }
+  .cat-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(0,0,0,.2)}
+  .cat-card:hover::before{height:100%}
+  .cat-card.feat{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .cat-card.feat::before{background:#fff}
+  .cat-card.feat h3,.cat-card.feat .feat-sub{color:#fff}
+  .cat-card.feat .feat-sub{font-size:12px;font-weight:300;color:rgba(255,255,255,.75);line-height:20px;letter-spacing:.05em;margin:0}
+  .cat-card.feat .pill{
+    margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    background:var(--red);color:#fff;padding:8px 14px;font-weight:700;width:max-content;
+  }
+  .cat-card .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .cat-card h3{font-family:var(--font-en);font-size:18px;font-weight:600;letter-spacing:.05em;color:#000;margin:0;line-height:22px}
+  .cat-card .ic{
+    width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--red);
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none;
+  }
+  .cat-card.feat .ic{background:rgba(255,255,255,.12);color:#fff}
+  .cat-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .cat-card ul li a{
+    display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-2);font-weight:300;letter-spacing:.04em;line-height:20px;
+    padding:3px 0;border-bottom:1px dashed transparent;
+  }
+  .cat-card ul li a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);flex:none;opacity:.6}
+  .cat-card ul li a:hover{color:var(--red);border-bottom-color:var(--line)}
+</style>
+<link rel="stylesheet" href="../responsive.css"/>
+</head><body>
+<div class="stage"><div class="page inner-page" data-screen-label="Services">
+  <section class="inner-hero">
+    <div class="image" style="background-image:url('../assets/hero-refinery.png')"></div>
+    <div class="red-stripe"></div><div data-naftoon-header></div>
+    <div class="content">
+      <div class="crumbs"><span>Home</span><span class="sep">/</span><span class="now">Our Services</span></div>
+      <h1>Our Services</h1>
+      <p>From exploration to refining and beyond — integrated services that move energy from the well to the world.</p>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="cats" id="categories">
+    <div class="inner">
+      <div class="top">
+        <div class="left">
+          <div class="eyebrow"><div class="sq"></div>Service Categories</div>
+          <h2>What we offer</h2>
+          <p>A comprehensive portfolio spanning energy, logistics, agriculture, raw materials and renewables — supporting our customers across the entire value chain.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+
+        <!-- 1: Renewable (featured) -->
+        <a class="cat-card feat" id="renewable-and-green-energies" href="#renewable-and-green-energies">
+          <div class="head">
+            <h3>Renewable &amp; green energies</h3>
+            <span class="ic">☀</span>
+          </div>
+          <p class="feat-sub">Solar, wind, hydrogen and carbon-capture initiatives leading the energy transition.</p>
+          <span class="pill">Explore →</span>
+        </a>
+
+        <!-- 2: Logistics -->
+        <div class="cat-card" id="logistics">
+          <div class="head">
+            <h3>Logistics</h3>
+            <span class="ic">⛟</span>
+          </div>
+          <ul>
+            <li><a href="#logistics-warehousing">Warehousing</a></li>
+            <li><a href="#logistics-transportation">Transportation</a></li>
+            <li><a href="#logistics-customs-clearance">Customs clearance</a></li>
+            <li><a href="#logistics-industrial-packaging">Industrial packaging</a></li>
+          </ul>
+        </div>
+
+        <!-- 3: Industrial Equipment -->
+        <div class="cat-card" id="industrial-equipment">
+          <div class="head">
+            <h3>Industrial Equipment</h3>
+            <span class="ic">⚙</span>
+          </div>
+          <ul>
+            <li><a href="#industrial-equipment-oil-and-petrochemical-industries">Oil and petrochemical industries</a></li>
+            <li><a href="#industrial-equipment-agricultural-machinery">Agricultural machinery</a></li>
+            <li><a href="#industrial-equipment-laboratory-equipment">Laboratory equipment</a></li>
+            <li><a href="#industrial-equipment-packaging-and-processing-machinery">Packaging &amp; processing machinery</a></li>
+          </ul>
+        </div>
+
+        <!-- 4: Transportation -->
+        <div class="cat-card" id="transportation">
+          <div class="head">
+            <h3>Transportation</h3>
+            <span class="ic">⇄</span>
+          </div>
+          <ul>
+            <li><a href="#transportation-warehousing">Warehousing</a></li>
+            <li><a href="#transportation-customs-clearance">Customs clearance</a></li>
+            <li><a href="#transportation-industrial-packaging">Industrial packaging</a></li>
+          </ul>
+        </div>
+
+        <!-- 5: Agriculture -->
+        <div class="cat-card" id="agriculture">
+          <div class="head">
+            <h3>Agriculture</h3>
+            <span class="ic">🌾</span>
+          </div>
+          <ul>
+            <li><a href="#agriculture-fertilizers">Fertilizers</a></li>
+            <li><a href="#agriculture-pesticides-and-pesticides">Pesticides and pesticides</a></li>
+            <li><a href="#agriculture-export-products">Export products</a></li>
+            <li><a href="#agriculture-seeds-and-inputs">Seeds and inputs</a></li>
+          </ul>
+        </div>
+
+        <!-- 6: Basic commodities (spans 2 cols on the bottom row) -->
+        <div class="cat-card" id="basic-commodities" style="grid-column:span 2">
+          <div class="head">
+            <h3>Basic commodities</h3>
+            <span class="ic">▦</span>
+          </div>
+          <ul style="display:grid;grid-template-columns:1fr 1fr;gap:7px 24px">
+            <li><a href="#basic-commodities-grains">Grains</a></li>
+            <li><a href="#basic-commodities-oilseeds-and-oils">Oilseeds and oils</a></li>
+            <li><a href="#basic-commodities-sugar-and-legumes">Sugar and legumes</a></li>
+            <li><a href="#basic-commodities-livestock-and-poultry-feed">Livestock and poultry feed</a></li>
+            <li><a href="#basic-commodities-basic-agricultural-commodities">Basic agricultural commodities</a></li>
+            <li><a href="#basic-commodities-logistics-equipment">Logistics equipment</a></li>
+          </ul>
+        </div>
+
+        <!-- 7: Raw materials (spans 2 cols) -->
+        <div class="cat-card" id="raw-materials" style="grid-column:span 2">
+          <div class="head">
+            <h3>Raw materials</h3>
+            <span class="ic">◆</span>
+          </div>
+          <ul style="display:grid;grid-template-columns:1fr 1fr;gap:7px 24px">
+            <li><a href="#raw-materials-oil-and-gas">Oil and gas</a></li>
+            <li><a href="#raw-materials-petrochemicals">Petrochemicals</a></li>
+            <li><a href="#raw-materials-industries-chemical">Industries Chemical</a></li>
+            <li><a href="#raw-materials-cosmetic">Cosmetic</a></li>
+            <li><a href="#raw-materials-mineral">Mineral</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialized services (existing, kept) -->
+  <section class="section content">
+    <div class="eyebrow"><div class="sq"></div>Specialized Services</div>
+    <h2 style="margin-top:14px">A complete operations stack</h2>
+    <div class="grid-3" style="margin-top:40px">
+      <a class="card media" href="/services"><div class="img" style="background-image:url('../assets/hero-bg.png')"></div><div class="meta"><div class="num" style="color:rgba(255,255,255,.7)">01</div><h3>Exploration</h3><p>Seismic, geology and reservoir studies across onshore and offshore concessions.</p></div></a>
+      <a class="card media" href="/services"><div class="img" style="background-image:url('../assets/believe-1.png')"></div><div class="meta"><div class="num" style="color:rgba(255,255,255,.7)">02</div><h3>Extraction</h3><p>Drilling, well completion and production operations with industry-leading uptime.</p></div></a>
+      <a class="card media" href="/services"><div class="img" style="background-image:url('../assets/hero-refinery.png')"></div><div class="meta"><div class="num" style="color:rgba(255,255,255,.7)">03</div><h3>Refining</h3><p>Crude conversion into the full slate of petroleum products.</p></div></a>
+      <a class="card media" href="/services"><div class="img" style="background-image:url('../assets/info-worker.png')"></div><div class="meta"><div class="num" style="color:rgba(255,255,255,.7)">04</div><h3>Petrochemicals</h3><p>Polymers, intermediates and specialty chemicals at world-scale capacity.</p></div></a>
+      <a class="card media" href="/services"><div class="img" style="background-image:url('../assets/blog-news.png')"></div><div class="meta"><div class="num" style="color:rgba(255,255,255,.7)">05</div><h3>Transportation</h3><p>Pipelines, tankers and rail moving energy across continents.</p></div></a>
+      <a class="card media" href="#"><div class="img" style="background-image:url('../assets/hero-bg.png')"></div><div class="meta"><div class="num" style="color:rgba(255,255,255,.7)">06</div><h3>Commerce</h3><p>Global trading desks linking our products to customers worldwide.</p></div></a>
+    </div>
+  </section>
+
+  <section class="section content" style="background:var(--soft-2);padding:90px 0">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px">
+      <div>
+        <div class="eyebrow"><div class="sq"></div>Public Services</div>
+        <h2 style="margin-top:14px">Powering communities</h2>
+        <p class="lead">Beyond commercial operations, we deliver public services that support the regions where we operate — from education to charity to infrastructure.</p>
+      </div>
+      <div class="grid-2">
+        <a class="card" href="/services"><h3>Education</h3><p>Scholarships, university partnerships and STEM programs.</p><span class="arr">Read more →</span></a>
+        <a class="card" href="/services"><h3>Charity</h3><p>Funding humanitarian and community-development projects.</p><span class="arr">Read more →</span></a>
+        <a class="card" href="/services"><h3>Events</h3><p>National and international gatherings on energy and innovation.</p><span class="arr">Read more →</span></a>
+        <a class="card" href="/services"><h3>Social Responsibility</h3><p>Long-term programs for communities, environment and culture.</p><span class="arr">Read more →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div data-naftoon-footer></div>
+</div></div>
+<script src="../config.js"></script>
+<script src="../api.js"></script>
+<script src="../price-widget.js"></script>
+<script src="../chrome.js"></script>
+<script>NaftoonChrome.mount({active:"services", onDark:true});</script>
+</body></html>

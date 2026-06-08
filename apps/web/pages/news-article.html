@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="canonical" href="https://naftoon.com/pages/news-article.html"/>
+<meta name="description" content="Read the latest Naftoon news article."/>
+<meta property="og:title" content="Naftoon — Article"/>
+<meta property="og:description" content="Read the latest Naftoon news article."/>
+<meta property="og:type" content="website"/>
+<title>Naftoon — Article</title>
+<link rel="stylesheet" href="../styles.css"/>
+<link rel="stylesheet" href="../styles-inner.css"/>
+<style>
+  .art-hero-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35}
+  .art-meta{display:flex;align-items:center;gap:20px;margin-bottom:30px;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:600}
+  .art-meta .cat{background:var(--red);color:#fff;padding:4px 12px;border-radius:2px;font-size:11px}
+  .art-body{max-width:800px;margin:0 auto;font-size:15px;line-height:28px;color:var(--text);letter-spacing:.02em}
+  .art-body h2,.art-body h3{font-weight:400;letter-spacing:.05em;margin:40px 0 14px}
+  .art-body p{margin:0 0 20px}
+  .art-body img{max-width:100%;margin:30px 0;border-radius:4px}
+  .art-body ul,.art-body ol{padding-left:24px;margin:0 0 20px}
+  .art-body li{margin-bottom:8px}
+  .art-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:50px;padding-top:30px;border-top:1px solid var(--line)}
+  .art-tags span{padding:6px 14px;border:1px solid var(--line);font-size:11px;letter-spacing:.1em;color:var(--muted);border-radius:30px}
+  .art-author{display:flex;align-items:center;gap:12px;margin-top:40px;padding:24px;background:var(--soft-2);border-radius:6px;font-size:13px}
+  .art-author .name{font-weight:600;letter-spacing:.05em;color:#000}
+  .art-author .role{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+  .art-author .avatar{width:48px;height:48px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0}
+  .art-back{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:40px}
+  .art-back svg{width:14px;height:14px;stroke:var(--red);fill:none;stroke-width:2}
+  .art-not-found{text-align:center;padding:120px 0;color:var(--muted)}
+  .art-not-found h2{font-size:30px;font-weight:300;letter-spacing:.05em;margin:0 0 16px;color:#000}
+</style>
+<link rel="stylesheet" href="../responsive.css"/>
+</head>
+<body>
+<div class="stage"><div class="page inner-page" id="art-page">
+
+  <section class="inner-hero" id="art-hero">
+    <div class="art-hero-img" id="art-hero-img"></div>
+    <div class="red-stripe"></div>
+    <div data-naftoon-header></div>
+    <div class="content">
+      <div class="crumbs">
+        <span>Home</span><span class="sep">/</span>
+        <span><a href="/news" style="color:inherit">News &amp; Media</a></span>
+        <span class="sep">/</span>
+        <span class="now" id="art-crumb">Article</span>
+      </div>
+      <h1 id="art-title" style="font-size:38px;line-height:1.15">Loading…</h1>
+    </div>
+  </section>
+
+  <section class="section content" id="art-section">
+    <a class="art-back" href="/news">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to News
+    </a>
+    <div id="art-meta" class="art-meta" style="display:none">
+      <span class="cat" id="art-cat"></span>
+      <span id="art-date"></span>
+      <span id="art-views"></span>
+    </div>
+    <div class="art-body" id="art-body">
+      <p style="color:var(--muted)">Loading article…</p>
+    </div>
+    <div class="art-tags" id="art-tags" style="display:none"></div>
+    <div class="art-author" id="art-author" style="display:none"></div>
+    <div class="art-not-found" id="art-error" style="display:none">
+      <h2>Article Not Found</h2>
+      <p>This article may have been moved or is no longer available.</p>
+      <a href="/news" style="color:var(--red);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px">← Back to News</a>
+    </div>
+  </section>
+
+  <div data-naftoon-footer></div>
+</div></div>
+
+<script src="../config.js"></script>
+<script src="../api.js"></script>
+<script src="../price-widget.js"></script>
+<script src="../chrome.js"></script>
+<script>
+NaftoonChrome.mount({active:"news", onDark:true});
+
+var CATEGORY_LABELS = {
+  CLIMATE_ENERGY: 'Climate & Energy',
+  SPEECHES: 'Speeches',
+  ARTICLES: 'Articles',
+  PRESS_RELEASE: 'Press Release',
+  INDUSTRY_NEWS: 'Industry News'
+};
+
+var slug = new URLSearchParams(location.search).get('slug');
+
+if (!slug) {
+  showError();
+} else {
+  var base = (window.NAFTOON_CONFIG && window.NAFTOON_CONFIG.apiUrl) || '/api/v1';
+  fetch(base + '/articles/slug/' + encodeURIComponent(slug))
+    .then(function(r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then(function(j) {
+      var a = j.data;
+      document.title = 'Naftoon — ' + a.title;
+
+      // Hero
+      document.getElementById('art-title').textContent = a.title;
+      document.getElementById('art-crumb').textContent = a.title.length > 40 ? a.title.slice(0,40) + '…' : a.title;
+      if (a.coverImage && a.coverImage.url) {
+        document.getElementById('art-hero-img').style.backgroundImage = 'url(' + a.coverImage.url + ')';
+      }
+
+      // Meta bar
+      var metaEl = document.getElementById('art-meta');
+      metaEl.style.display = 'flex';
+      document.getElementById('art-cat').textContent = CATEGORY_LABELS[a.category] || a.category;
+      if (a.publishedAt) {
+        document.getElementById('art-date').textContent = new Date(a.publishedAt).toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+      }
+      if (a.viewCount != null) {
+        document.getElementById('art-views').textContent = a.viewCount + ' views';
+      }
+
+      // Body
+      document.getElementById('art-body').innerHTML = a.content || '<p>No content available.</p>';
+
+      // Tags
+      if (a.tags && a.tags.length) {
+        var tagsEl = document.getElementById('art-tags');
+        tagsEl.style.display = 'flex';
+        tagsEl.innerHTML = a.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+      }
+
+      // Author
+      if (a.author) {
+        var authorEl = document.getElementById('art-author');
+        authorEl.style.display = 'flex';
+        var initials = ((a.author.firstName||'')[0]||'') + ((a.author.lastName||'')[0]||'');
+        authorEl.innerHTML =
+          '<div class="avatar">' + initials.toUpperCase() + '</div>' +
+          '<div><div class="name">' + (a.author.firstName||'') + ' ' + (a.author.lastName||'') + '</div>' +
+          '<div class="role">Author</div></div>';
+      }
+    })
+    .catch(function() { showError(); });
+}
+
+function showError() {
+  document.getElementById('art-title').textContent = 'Article Not Found';
+  document.getElementById('art-body').style.display = 'none';
+  document.getElementById('art-error').style.display = 'block';
+}
+</script>
+</body>
+</html>

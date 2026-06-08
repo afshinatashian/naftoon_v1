@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="canonical" href="https://naftoon.com/pricing"/>
+<meta name="description" content="Real-time oil & petrochemical market pricing dashboard."/>
+<meta property="og:title" content="Naftoon — Live Pricing"/>
+<meta property="og:description" content="Real-time oil & petrochemical market pricing dashboard."/>
+<meta property="og:type" content="website"/>
+<title>Naftoon — Live Pricing</title>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  /* PRICING DASHBOARD — built to Figma node 2209:37140 (1440×2241) */
+  .pricing-page{position:relative;width:1440px;background:#fff;overflow:hidden}
+
+  /* ==== Hero (dark slab) ==== */
+  .pd-hero{
+    position:relative;width:1440px;height:445px;background:rgb(57,72,84);color:#fff;overflow:hidden;
+  }
+  .pd-crumbs{
+    position:absolute;left:264px;top:114px;width:1035px;height:37px;
+    border-top:1px solid rgba(255,255,255,.1);padding-top:8px;color:#fff;
+    font-family:var(--font-en);font-size:13px;letter-spacing:.025em;
+    display:flex;align-items:center;gap:30px;
+  }
+  .pd-crumbs .pin{
+    width:14px;height:20px;display:inline-flex;align-items:flex-start;justify-content:center;color:#26343e;
+  }
+  .pd-crumbs .pin svg{width:14px;height:17px;fill:#fff}
+  .pd-crumbs .sep{opacity:.5}
+  .pd-crumbs .home{color:rgba(255,255,255,.7)}
+  .pd-crumbs .now{color:#fff}
+
+  .pd-redflag{
+    position:absolute;left:154px;top:248px;width:118px;height:54px;background:var(--red);
+  }
+  .pd-title{
+    position:absolute;left:304px;top:248px;font-family:var(--font-en);font-weight:300;
+    font-size:50px;line-height:54px;letter-spacing:.04em;color:#fff;margin:0;
+  }
+  .pd-subtitle{
+    position:absolute;left:304px;top:318px;width:680px;
+    font-family:var(--font-en);font-weight:300;font-size:32px;line-height:35px;letter-spacing:.075em;color:#fff;
+  }
+
+  /* ==== KPI Cards row — anchored across the hero/white boundary ==== */
+  .pd-kpis{
+    position:absolute;left:84px;top:417px;width:1272px;height:168px;
+    display:grid;grid-template-columns:repeat(4,275px);gap:60px;
+  }
+  .pd-kpi{
+    position:relative;width:275px;height:142px;background:#fff;border-radius:10px;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.18),0 1px 0 0 rgba(0,0,0,.04);
+    padding:24px 26px;
+  }
+  .pd-kpi .lbl{
+    font-family:var(--font-en);font-size:15px;letter-spacing:.04em;color:#000;font-weight:400;line-height:1;
+  }
+  .pd-kpi .val{
+    margin-top:22px;font-family:var(--font-en);font-weight:400;font-size:32px;line-height:1;letter-spacing:.02em;color:#000;
+    display:flex;align-items:center;gap:12px;
+  }
+  .pd-kpi .arrow-up{color:#1f8a5b;font-size:18px;font-weight:700}
+  .pd-kpi .arrow-down{color:var(--red);font-size:18px;font-weight:700}
+  .pd-kpi .shadow{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;
+    width:78%;height:36px;border-radius:50%;background:rgba(0,0,0,.06);filter:blur(8px);z-index:-1;
+  }
+
+  /* ==== Product Pricing section ==== */
+  .pd-products{
+    position:absolute;left:99px;top:685px;width:1242px;
+  }
+  .pd-products .head{
+    display:flex;align-items:center;gap:8px;height:35px;color:#000;
+  }
+  .pd-products .head .ic{
+    width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:#000;
+  }
+  .pd-products .head .ic svg{width:24px;height:24px;stroke:#000;fill:none;stroke-width:1.6}
+  .pd-products .head h2{
+    font-family:var(--font-en);font-size:32px;letter-spacing:.075em;color:#000;margin:0;font-weight:400;line-height:35px;
+  }
+
+  .pd-products .table{
+    margin-top:24px;width:1242px;border-radius:25px;overflow:hidden;
+  }
+  .pd-products .row{
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:67px;
+    padding:0 64px;font-family:var(--font-en);font-size:18px;letter-spacing:.04em;color:#000;
+  }
+  .pd-products .row > div{text-align:center}
+  .pd-products .row > div:first-child{text-align:left}
+  .pd-products .row > div:last-child{text-align:right}
+  .pd-products .row.head-row{
+    background:#f8f9fb;border-radius:25px;color:#000;font-weight:300;font-size:18px;
+  }
+  .pd-products .row.body-row{
+    border-bottom:2px solid #ececec;
+  }
+  .pd-products .row.body-row:last-child{border-bottom:0}
+  .pd-products .row.body-row .up{color:#1f8a5b;font-weight:400}
+  .pd-products .row.body-row .down{color:var(--red);font-weight:400}
+
+  /* ==== Price Trend chart ==== */
+  .pd-trend{
+    position:absolute;left:80px;top:1095px;width:1280px;height:453px;
+    border-radius:10px;background:#fff;overflow:hidden;
+    box-shadow:0 4px 30px rgba(0,0,0,.06);
+  }
+  .pd-trend .head{
+    position:absolute;left:32px;top:42px;display:flex;align-items:center;gap:24px;
+  }
+  .pd-trend .head .ic{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
+  .pd-trend .head .ic svg{width:28px;height:28px;stroke:#000;fill:none;stroke-width:1.5}
+  .pd-trend .head h2{
+    margin:0;font-family:var(--font-en);font-size:32px;letter-spacing:.075em;color:#000;font-weight:400;line-height:66px;
+  }
+  .pd-trend .filters{
+    position:absolute;right:32px;top:60px;display:flex;gap:16px;
+  }
+  .pd-trend .filters .pill{
+    display:inline-flex;align-items:center;gap:10px;padding:0 22px;height:40px;
+    border-radius:30px;background:#f8f9fb;border:1px solid #ececec;
+    font-family:var(--font-en);font-size:14px;letter-spacing:.05em;color:#000;
+  }
+  .pd-trend .filters .pill svg{width:12px;height:12px;stroke:#000;fill:none;stroke-width:2}
+
+  .pd-trend .chart{
+    position:absolute;left:0;right:0;top:160px;height:293px;overflow:hidden;
+  }
+  .pd-trend .chart svg.fill{
+    position:absolute;left:-26.5px;top:0;width:1316.5px;height:269.5px;
+  }
+  .pd-trend .chart svg.line{
+    position:absolute;left:-26.5px;top:0;width:1316.5px;height:269.5px;
+  }
+  .pd-trend .chart .dot{
+    position:absolute;left:582px;top:204px;width:58px;height:58px;border-radius:50%;
+    background:#2b3944;border:17px solid #fff;box-shadow:0 4px 30px rgba(0,0,0,.25);
+  }
+</style>
+<link rel="stylesheet" href="../responsive.css"/>
+</head>
+<body>
+
+<div class="stage">
+  <div class="page pricing-page" data-screen-label="Pricing Dashboard">
+
+    <!-- HERO ============================================== -->
+    <section class="pd-hero">
+      <div data-naftoon-header></div>
+
+      <div class="pd-crumbs">
+        <span class="pin"><svg viewBox="0 0 14 17"><path d="M7 0a7 7 0 0 0-7 7c0 4.5 7 10 7 10s7-5.5 7-10a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 9.6 7 2.6 2.6 0 0 1 7 9.6z"/></svg></span>
+        <span class="home">Home</span>
+        <span class="sep">›</span>
+        <span class="now">Pricing Dashboard</span>
+      </div>
+
+      <div class="pd-redflag"></div>
+      <h1 class="pd-title">Live Market Pulse</h1>
+      <div class="pd-subtitle">Real-time Oil &amp; Petrochemical Rates</div>
+    </section>
+
+    <!-- KPI CARDS ============================================== -->
+    <div class="pd-kpis">
+      <div class="pd-kpi">
+        <div class="lbl">Avg Selling Price</div>
+        <div class="val">$1,240</div>
+        <div class="shadow"></div>
+      </div>
+      <div class="pd-kpi">
+        <div class="lbl">Gross Margin</div>
+        <div class="val">32% <span class="arrow-up">↑</span></div>
+        <div class="shadow"></div>
+      </div>
+      <div class="pd-kpi">
+        <div class="lbl">Contracts</div>
+        <div class="val">124</div>
+        <div class="shadow"></div>
+      </div>
+      <div class="pd-kpi">
+        <div class="lbl">Volatility</div>
+        <div class="val">Medium</div>
+        <div class="shadow"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT PRICING ============================================== -->
+    <section class="pd-products">
+      <div class="head">
+        <span class="ic">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 8.5h5.5a2 2 0 0 1 0 4H9.5a2 2 0 0 0 0 4H15M12 6v2m0 8v2"/></svg>
+        </span>
+        <h2>Product Pricing</h2>
+      </div>
+
+      <div class="table">
+        <div class="row head-row">
+          <div>Product</div>
+          <div>Base Price</div>
+          <div>Last Update</div>
+          <div>Region</div>
+          <div>Change %</div>
+        </div>
+        <div class="row body-row">
+          <div>Product1</div>
+          <div>$1200</div>
+          <div>Asia</div>
+          <div>1 day ago</div>
+          <div class="up">2% ↑</div>
+        </div>
+        <div class="row body-row">
+          <div>Product2</div>
+          <div>$980</div>
+          <div>EU</div>
+          <div>4 hours ago</div>
+          <div class="down">1% ↓</div>
+        </div>
+        <div class="row body-row">
+          <div>Product3</div>
+          <div>$980</div>
+          <div>Asia</div>
+          <div>2 days ago</div>
+          <div class="up">8% ↑</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICE TREND CHART ============================================== -->
+    <section class="pd-trend">
+      <div class="head">
+        <span class="ic">
+          <svg viewBox="0 0 28 28"><rect x="4" y="14" width="4" height="10"/><rect x="12" y="8" width="4" height="16"/><rect x="20" y="4" width="4" height="20"/></svg>
+        </span>
+        <h2>Price Trend</h2>
+      </div>
+
+      <div class="filters">
+        <div class="pill">Product <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></div>
+        <div class="pill">Region <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></div>
+        <div class="pill">1Y <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></div>
+      </div>
+
+      <div class="chart">
+        <!-- gradient fill replicating Figma path -->
+        <svg class="fill" viewBox="0 0 1316.5 269.5" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="pdGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fbe6ec" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#ab052d" stop-opacity="0.55"/>
+            </linearGradient>
+          </defs>
+          <path d="M 0 148.5 L 137.5 134.5 L 235 100 L 285.5 40.5 L 344.5 21 L 409.5 31 L 540.5 105.5 L 619 69.5 L 647.5 62 L 668 89.5 L 673.5 136 L 705 140 L 748 122 L 773.5 100 L 830 136 L 875 129 L 895 105.5 L 913.5 95.5 L 965.5 164 L 1005.5 159 L 1058 122 L 1122 178 L 1152.5 164 L 1183 74 L 1230 54 L 1266.5 0 L 1291.5 12.5 L 1316.5 41.5 L 1309.5 269.5 L 24.5 269.5 L 0 148.5 Z" fill="url(#pdGrad)" />
+        </svg>
+        <!-- dark line on top -->
+        <svg class="line" viewBox="0 0 1316.5 269.5" preserveAspectRatio="none">
+          <path d="M 0 148.5 L 137.5 134.5 L 235 100 L 285.5 40.5 L 344.5 21 L 409.5 31 L 540.5 105.5 L 619 69.5 L 647.5 62 L 668 89.5 L 673.5 136 L 705 140 L 748 122 L 773.5 100 L 830 136 L 875 129 L 895 105.5 L 913.5 95.5 L 965.5 164 L 1005.5 159 L 1058 122 L 1122 178 L 1152.5 164 L 1183 74 L 1230 54 L 1266.5 0 L 1291.5 12.5 L 1316.5 41.5" fill="none" stroke="#394854" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="dot"></div>
+      </div>
+    </section>
+
+    <!-- spacer so footer sits below absolute sections -->
+    <div style="height:1620px"></div>
+
+    <div data-naftoon-footer></div>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../api.js"></script>
+<script src="../price-widget.js"></script>
+<script src="../chrome.js"></script>
+<script>
+NaftoonChrome.mount({active:"pricing", onDark:true});
+
+NaftoonAPI.getPricing().then(function(prices) {
+  if (!prices || !prices.length) return;
+
+  // Product Pricing Table
+  var table = document.querySelector('.pd-products .table');
+  if (table) {
+    table.querySelectorAll('.body-row').forEach(function(r) { r.remove(); });
+    prices.forEach(function(p) {
+      var pct = (p.prevPrice != null && p.prevPrice !== 0)
+        ? ((p.price - p.prevPrice) / p.prevPrice * 100).toFixed(1)
+        : null;
+      var up = pct !== null && parseFloat(pct) >= 0;
+      var when = p.timestamp ? new Date(p.timestamp).toLocaleDateString() : '—';
+      var row = document.createElement('div');
+      row.className = 'row body-row';
+      row.innerHTML =
+        '<div>' + (p.productName || p.productCode) + '</div>' +
+        '<div>' + (p.currency || '$') + Number(p.price).toLocaleString() + '</div>' +
+        '<div>' + when + '</div>' +
+        '<div>' + (p.region || '—') + '</div>' +
+        '<div class="' + (pct === null ? '' : up ? 'up' : 'down') + '">' +
+          (pct !== null ? (up ? '+' : '') + pct + '% ' + (up ? '↑' : '↓') : '—') +
+        '</div>';
+      table.appendChild(row);
+    });
+  }
+
+  // KPI cards
+  var kpis = document.querySelectorAll('.pd-kpi');
+  var avgPrice = prices.reduce(function(s, p) { return s + p.price; }, 0) / prices.length;
+  var currency = (prices[0] && prices[0].currency) || '$';
+  if (kpis[0]) kpis[0].querySelector('.val').textContent = currency + Math.round(avgPrice).toLocaleString();
+  if (kpis[2]) kpis[2].querySelector('.val').textContent = prices.length;
+}).catch(function() {});
+</script>
+</body>
+</html>

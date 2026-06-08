@@ -1,0 +1,55 @@
+# ============================================================
+# Naftoon Development Services
+# Usage: docker compose up -d
+# DB GUI: http://localhost:5050
+# ============================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: naftoon-db
+    environment:
+      POSTGRES_DB: naftoon
+      POSTGRES_USER: naftoon_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-naftoon_dev_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U naftoon_user -d naftoon"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: naftoon-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  pgweb:
+    image: sosedoff/pgweb:latest
+    container_name: naftoon-pgweb
+    environment:
+      PGWEB_DATABASE_URL: postgres://naftoon_user:${DB_PASSWORD:-naftoon_dev_pass}@postgres:5432/naftoon?sslmode=disable
+    ports:
+      - "5050:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
